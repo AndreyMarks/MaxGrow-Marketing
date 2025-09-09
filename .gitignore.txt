@@ -4,6 +4,7 @@
 # Build
 /dist
 /build
+dist
 
 # Ambiente
 .env
@@ -30,3 +31,6 @@ Thumbs.db
 
 # Testes
 coverage
+
+
+node_modules
