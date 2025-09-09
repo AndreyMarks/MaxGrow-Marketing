@@ -4,7 +4,7 @@
 # Build
 /dist
 /build
-dist
+
 
 # Ambiente
 .env
@@ -34,3 +34,5 @@ coverage
 
 
 node_modules
+dist
+
