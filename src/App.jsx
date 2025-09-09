@@ -168,7 +168,7 @@ function App() {
       </nav>
 
       {/* Hero Section with Carousel */}
-      <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section id="home" className="relative min-h-screen flex items-center justify-center overflow-visible">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentSection}
@@ -180,7 +180,8 @@ function App() {
           >
             <div className="absolute inset-0 bg-black/40" />
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full">
+           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full overflow-visible">
+
                 <motion.div
                   initial={{ x: -50, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
@@ -217,7 +218,7 @@ function App() {
                   <img 
                     src={currentSectionData.image} 
                     alt={currentSectionData.title}
-                    className="max-w-full h-auto max-h-[600px] object-contain rounded-lg shadow-2xl"
+                    className="w-full max-w-full h-auto object-contain rounded-lg shadow-2xl"
                   />
                 </motion.div>
               </div>
