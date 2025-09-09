@@ -168,79 +168,77 @@ function App() {
       </nav>
 
       {/* Hero Section with Carousel */}
-    <section 
-  id="home" 
-  className="relative flex flex-col lg:flex-row items-center justify-center min-h-screen pt-16 lg:pt-0 overflow-visible"
->
-  <AnimatePresence mode="wait">
-    <motion.div
-      key={currentSection}
-      initial={{ opacity: 0, scale: 1.1 }}
-      animate={{ opacity: 1, scale: 1 }}
-      exit={{ opacity: 0, scale: 0.9 }}
-      transition={{ duration: 2 }}
-      className={`absolute inset-0 bg-gradient-to-br ${currentSectionData.bgColor}`}
-    >
-      <div className="absolute inset-0 bg-black/40" />
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center gap-12">
-        {/* Texto */}
-        <motion.div
-          initial={{ x: -50, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ delay: 0.8, duration: 1.8 }}
-          className="text-center lg:text-left w-full lg:w-1/2"
-        >
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-            {currentSectionData.title.split(' ').map((word, index) => (
-              <span key={index} className={['apaga','valorizar','empresa','engajamento','valor'].includes(word) ? 'text-yellow-400' : ''}>
-                {word}{' '}
-              </span>
-            ))}
-          </h1>
-          <p className="text-xl md:text-2xl text-gray-300 mb-8">
-            {currentSectionData.subtitle}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-            <Button 
-              onClick={sendGeneralContact}
-              className="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-8 py-3 text-lg"
-            >
-              <Phone className="mr-2" size={20} />
-              Entre em contato
-            </Button>
-          </div>
-        </motion.div>
+      <section id="home" className="relative min-h-screen flex items-center justify-center overflow-visible">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={currentSection}
+            initial={{ opacity: 0, scale: 1.1 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            transition={{ duration: 2 }}
+            className={`absolute inset-0 bg-gradient-to-br ${currentSectionData.bgColor}`}
+          >
+            <div className="absolute inset-0 bg-black/40" />
+            <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full overflow-visible">
 
-        {/* Imagem */}
-        <motion.div
-          initial={{ x: 50, opacity: 0 }}
-          animate={{ x: 0, opacity: 1 }}
-          transition={{ delay: 0.8, duration: 1.8 }}
-          className="w-full lg:w-1/2 flex justify-center lg:justify-end mt-8 lg:mt-0"
-        >
-          <img 
-            src={currentSectionData.image} 
-            alt={currentSectionData.title}
-            className="w-full h-auto max-w-lg object-contain rounded-lg shadow-2xl"
-          />
-        </motion.div>
-      </div>
-    </motion.div>
-  </AnimatePresence>
+                <motion.div
+                  initial={{ x: -50, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.8, duration: 1.8 }}
+                  className="text-center lg:text-left"
+                >
+                  <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                    {currentSectionData.title.split(' ').map((word, index) => (
+                      <span key={index} className={word === 'apaga' || word === 'valorizar' || word === 'empresa' || word === 'engajamento' || word === 'valor' ? 'text-yellow-400' : ''}>
+                        {word}{' '}
+                      </span>
+                    ))}
+                  </h1>
+                  <p className="text-xl md:text-2xl text-gray-300 mb-8">
+                    {currentSectionData.subtitle}
+                  </p>
+                  <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <Button 
+                      onClick={sendGeneralContact}
+                      className="bg-yellow-500 hover:bg-yellow-600 text-black font-semibold px-8 py-3 text-lg"
+                    >
+                      <Phone className="mr-2" size={20} />
+                      Entre em contato
+                    </Button>
+                  </div>
+                </motion.div>
+                
+                <motion.div
+                  initial={{ x: 50, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.8, duration: 1.8 }}
+                  className="flex justify-center lg:justify-end"
+                >
+                  <img 
+                    src={currentSectionData.image} 
+                    alt={currentSectionData.title}
+                    className="w-full max-w-full h-auto object-contain rounded-lg shadow-2xl"
+                  />
+                </motion.div>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
 
-  {/* Section Indicators */}
-  <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
-    {sections.map((_, index) => (
-      <button
-        key={index}
-        onClick={() => setCurrentSection(index)}
-        className={`w-3 h-3 rounded-full transition-all ${
-          index === currentSection ? 'bg-yellow-400 w-8' : 'bg-gray-600'
-        }`}
-      />
-    ))}
-  </div>
-</section>
+        {/* Section Indicators */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2 z-20">
+          {sections.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentSection(index)}
+              className={`w-3 h-3 rounded-full transition-all ${
+                index === currentSection ? 'bg-yellow-400 w-8' : 'bg-gray-600'
+              }`}
+            />
+          ))}
+        </div>
+      </section>
 
       {/* Services Section */}
       <section id="services" className="py-20 bg-gray-900">
@@ -585,4 +583,3 @@ function App() {
 }
 
 export default App
-
