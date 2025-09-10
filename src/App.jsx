@@ -12,10 +12,19 @@ import parte3 from './assets/parte3semfundo.png'
 import parte4 from './assets/parte4semfundo.png'
 import parte6 from './assets/parte6semfundo.png'
 import maxgrowLogo from './assets/maxgrow-logo.png'
+import gonzagaVideo from './assets/gonzaga-feedback.mp4'
+
+
+
+
+
+
+
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [currentSection, setCurrentSection] = useState(0)
+  const [autoPlay, setAutoPlay] = useState(true)
 
   // Função para enviar mensagem via WhatsApp
   const sendWhatsAppMessage = (packageType, packageDetails) => {
@@ -98,11 +107,20 @@ function App() {
   ]
 
   useEffect(() => {
+    if (!autoPlay) return
+    
     const interval = setInterval(() => {
       setCurrentSection((prev) => (prev + 1) % sections.length)
     }, 8000)
     return () => clearInterval(interval)
-  }, [sections.length])
+  }, [sections.length, autoPlay])
+
+  const handleManualSectionChange = (index) => {
+    setAutoPlay(false)
+    setCurrentSection(index)
+    // Reativar autoplay após 15 segundos
+    setTimeout(() => setAutoPlay(true), 15000)
+  }
 
   const currentSectionData = sections[currentSection]
 
@@ -168,7 +186,7 @@ function App() {
       </nav>
 
       {/* Hero Section with Carousel */}
-      <section id="home" className="relative min-h-screen flex items-center justify-center overflow-visible">
+      <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentSection}
@@ -180,22 +198,22 @@ function App() {
           >
             <div className="absolute inset-0 bg-black/40" />
             <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
-           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full overflow-visible">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center w-full">
 
                 <motion.div
                   initial={{ x: -50, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: 0.8, duration: 1.8 }}
-                  className="text-center lg:text-left"
+                  className="text-center lg:text-left order-2 lg:order-1"
                 >
-                  <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
+                  <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 lg:mb-6 leading-tight">
                     {currentSectionData.title.split(' ').map((word, index) => (
                       <span key={index} className={word === 'apaga' || word === 'valorizar' || word === 'empresa' || word === 'engajamento' || word === 'valor' ? 'text-yellow-400' : ''}>
                         {word}{' '}
                       </span>
                     ))}
                   </h1>
-                  <p className="text-xl md:text-2xl text-gray-300 mb-8">
+                  <p className="text-lg sm:text-xl md:text-2xl text-gray-300 mb-6 lg:mb-8">
                     {currentSectionData.subtitle}
                   </p>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
@@ -213,12 +231,12 @@ function App() {
                   initial={{ x: 50, opacity: 0 }}
                   animate={{ x: 0, opacity: 1 }}
                   transition={{ delay: 0.8, duration: 1.8 }}
-                  className="flex justify-center lg:justify-end"
+                  className="flex justify-center lg:justify-end order-1 lg:order-2"
                 >
                   <img 
                     src={currentSectionData.image} 
                     alt={currentSectionData.title}
-                    className="w-full max-w-full h-auto object-contain rounded-lg shadow-2xl"
+                    className="w-full max-w-sm lg:max-w-full h-auto object-contain rounded-lg"
                   />
                 </motion.div>
               </div>
@@ -231,7 +249,7 @@ function App() {
           {sections.map((_, index) => (
             <button
               key={index}
-              onClick={() => setCurrentSection(index)}
+              onClick={() => handleManualSectionChange(index)}
               className={`w-3 h-3 rounded-full transition-all ${
                 index === currentSection ? 'bg-yellow-400 w-8' : 'bg-gray-600'
               }`}
@@ -526,6 +544,28 @@ function App() {
               </motion.div>
             ))}
           </div>
+
+          {/* Video Feedback Section */}
+          <motion.div
+            initial={{ y: 50, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.8 }}
+            className="mt-16 text-center"
+          >
+            <h3 className="text-2xl md:text-3xl font-bold mb-8 text-yellow-400">
+              Depoimento em Vídeo<br/>Gonzaga Barbearia
+            </h3>
+            <div className="max-w-sm mx-auto">
+              <video 
+                controls
+                className="w-90 rounded-lg shadow-2xl"
+                poster=""
+              >
+                <source src={gonzagaVideo} type="video/mp4" />
+                Seu navegador não suporta o elemento de vídeo.
+              </video>
+            </div>
+          </motion.div>
         </div>
       </section>
 

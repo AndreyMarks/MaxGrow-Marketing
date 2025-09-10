@@ -3,6 +3,62 @@
 
 @custom-variant dark (&:is(.dark *));
 
+  #home img {
+    padding-top: 35px;
+    max-width: 70%;
+    height: auto;
+
+  }
+
+
+
+@media (max-width: 768px) {
+  #home {
+    padding-top: 6rem;
+    min-height: 100vh;
+    
+  }
+  
+  #home img {
+    padding-top: 35px;
+    max-width: 70%;
+    height: auto;
+    
+  }
+  
+  #home .grid {
+    gap: 2rem;
+  }
+  
+  #home h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  
+  #home p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  #home {
+    padding-top: 7rem;
+  }
+  
+  #home h1 {
+    font-size: 1.75rem;
+  }
+  
+  #home .grid {
+    gap: 1.5rem;
+  }
+}
+
+
+
+
+
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
